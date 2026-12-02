@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}تسجيل الدخول | SecureSpace{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="intro">
+        <div class="eyebrow"><span></span> أهلاً بعودتك</div>
+        <h1>كل شيء يبدأ<br><em>بتسجيل الدخول.</em></h1>
+        <p>ادخل إلى مساحتك الخاصة وتابع حسابك بسهولة وأمان.</p>
+        <div class="mini-note"><span class="shield">✓</span> كلمات مرور مشفّرة وحسابك في أمان</div>
+    </div>
+    <div class="auth-card">
+        <div class="card-top">
+            <div class="card-icon">↗</div>
+            <span class="muted">حسابك في انتظارك</span>
+        </div>
+        <h2>تسجيل الدخول</h2>
+        <p class="subheading">أدخل بياناتك للمتابعة إلى حسابك.</p>
+        <form method="POST" action="{{ url_for('login') }}">
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+            <div class="label-row">
+                <label for="password">كلمة المرور</label>
+            </div>
+            <div class="password-wrap">
+                <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+                <button class="toggle-password" type="button" data-target="password">إظهار</button>
+            </div>
+            <button class="submit-btn" type="submit">دخول إلى حسابي <span>←</span></button>
+        </form>
+        <p class="switch-auth">ليس لديك حساب؟ <a href="{{ url_for('register') }}">أنشئ حساباً جديداً</a></p>
+    </div>
+</section>
+{% endblock %}

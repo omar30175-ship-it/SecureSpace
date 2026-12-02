@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}إنشاء حساب | SecureSpace{% endblock %}
+{% block content %}
+<section class="auth-layout register-layout">
+    <div class="intro">
+        <div class="eyebrow"><span></span> انضم إلينا</div>
+        <h1>ابدأ رحلتك<br><em>من هنا.</em></h1>
+        <p>أنشئ حسابك في خطوات بسيطة، وابدأ باستخدام مساحتك الخاصة.</p>
+        <div class="mini-note"><span class="shield">✓</span> إنشاء حساب سريع وسهل</div>
+    </div>
+    <div class="auth-card">
+        <div class="card-top"><div class="card-icon">✦</div><span class="muted">خطوة واحدة تفصلك</span></div>
+        <h2>إنشاء حساب</h2>
+        <p class="subheading">أدخل بياناتك لإنشاء حساب جديد.</p>
+        <form method="POST" action="{{ url_for('register') }}">
+            <label for="username">اسم المستخدم</label>
+            <input id="username" name="username" type="text" placeholder="اسمك" autocomplete="username" required>
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+            <label for="password">كلمة المرور</label>
+            <div class="password-wrap">
+                <input id="password" name="password" type="password" placeholder="8 أحرف على الأقل" minlength="8" autocomplete="new-password" required>
+                <button class="toggle-password" type="button" data-target="password">إظهار</button>
+            </div>
+            <button class="submit-btn" type="submit">إنشاء حسابي <span>←</span></button>
+        </form>
+        <p class="switch-auth">لديك حساب بالفعل؟ <a href="{{ url_for('login') }}">سجّل الدخول</a></p>
+    </div>
+</section>
+{% endblock %}

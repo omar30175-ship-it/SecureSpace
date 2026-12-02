@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}الرئيسية | SecureSpace{% endblock %}
+{% block content %}
+<section class="dashboard">
+    <div class="dashboard-icon">✓</div>
+    <div class="eyebrow"><span></span> تم تسجيل الدخول بنجاح</div>
+    <h1>مرحباً، <em>{{ user.username }}</em></h1>
+    <p>شارك أفكارك وصورك مع المجتمع، وتابع أحدث المنشورات هنا.</p>
+    <div class="account-info">
+        <div><small>اسم المستخدم</small><strong>{{ user.username }}</strong></div>
+        <div><small>البريد الإلكتروني</small><strong>{{ user.email }}</strong></div>
+    </div>
+    <a class="submit-btn logout-btn" href="{{ url_for('logout') }}">تسجيل الخروج <span>←</span></a>
+</section>
+
+<section class="feed-section" id="posts">
+    <div class="feed-heading">
+        <div>
+            <div class="eyebrow"><span></span> مجتمع SecureSpace</div>
+            <h2>المنشورات</h2>
+        </div>
+    </div>
+
+    <form class="post-composer" method="POST" action="{{ url_for('create_post') }}" enctype="multipart/form-data">
+        <label for="post-content">اكتب منشوراً جديداً</label>
+        <textarea id="post-content" name="content" maxlength="2000" rows="4" placeholder="ماذا يدور في بالك؟"></textarea>
+        <div class="composer-actions">
+            <label class="image-picker" for="post-image">＋ أرفق صورة</label>
+            <input id="post-image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+            <span class="muted">حتى 5 ميجابايت · JPG أو PNG أو WEBP</span>
+            <button class="submit-btn post-submit" type="submit">نشر <span>←</span></button>
+        </div>
+    </form>
+
+    <div class="post-list">
+        {% for post in posts %}
+            <article class="post-card">
+                <div class="post-author">
+                    <span class="avatar">{{ post.author.username[0]|upper }}</span>
+                    <div>
+                        <strong>{{ post.author.username }}</strong>
+                        <small>{{ post.created_at.strftime("%d/%m/%Y %H:%M") }}</small>
+                    </div>
+                </div>
+                {% if post.content %}
+                    <p class="post-content">{{ post.content }}</p>
+                {% endif %}
+                {% if post.image_filename %}
+                    <img class="post-image" src="{{ url_for('static', filename='uploads/' ~ post.image_filename) }}" alt="صورة مرفقة بمنشور {{ post.author.username }}">
+                {% endif %}
+            </article>
+        {% else %}
+            <div class="empty-feed">لا توجد منشورات بعد. كن أول من يشارك شيئاً!</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
